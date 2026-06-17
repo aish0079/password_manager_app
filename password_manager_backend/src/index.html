@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Vault</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel ="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6F" crossorigin="anonymous">
+    </style>
+  </head>
+  <body>
+    <h1>Weild The Shield - My Secure Vault</h1>
+
+    <!-- LOGIN SCREEN -->
+    <div id ="create_password" class="text-center">
+      <div class="logo" aria-hidden="true">
+        <!-- Simple inline shield SVG icon -->
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shield logo">
+          <path d="M12 2l7 3v5c0 5-3.5 9.7-7 12-3.5-2.3-7-7-7-12V5l7-3z" fill="#0d6efd" />
+          <path d="M9.5 11.5l1.5 1.5 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h2 class="mt-2">Welcome to Weild The Shield</h2>
+      <p><strong>Create a master password to secure your vault.</strong></p>
+      <input
+        id="new-master-password"
+        type="password"
+        placeholder="Create Master Password"
+        autocomplete="off"
+      />
+      <button id="create-btn">Create Vault</button>
+    </div>
+    
+    <div id="login-screen">
+      <input
+        id="master-password"
+        type="password"
+        placeholder="Enter Master Password"
+        autocomplete="off"
+      />
+      <button id="unlock-btn">Unlock</button>
+      <p id="status-message"></p>
+    </div>
+
+    <!-- VAULT SCREEN (Hidden by default) -->
+    <div id="vault-screen" class="hidden">
+      <h2>Vault Unlocked 🔓</h2>
+      <p>Your session is active and the key is in memory.</p>
+      <button id="lock-btn">Lock Vault</button>
+    </div>
+
+    <!-- Link your logic -->
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

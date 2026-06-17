@@ -1,0 +1,38 @@
+[package]
+name = "password_manager_backend"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "password_manager_backend_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "password_manager_backend_main"
+path = "src/main.rs"
+
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+argon2 = "0.5" # For Master Password hashing & key derivation
+chacha20poly1305 = "0.10" # For vault encryption
+zeroize = { version = "1.6", features = ["derive"] } # RAM sniffing protection
+chrono = "0.4" # For the 2-month expiry check
+serde = { version = "1.0", features = ["derive"] }
+rand = { version = "0.10.1" }
+
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"

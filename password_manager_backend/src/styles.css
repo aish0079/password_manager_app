@@ -1,0 +1,386 @@
+/* Password Manager App Styles */
+
+/* Global Variables */
+:root {
+  --primary-color: #4a90e2;
+  --primary-hover: #357abd;
+  --secondary-color: #f5f5f5;
+  --accent-color: #ff6b6b;
+  --text-color: #333;
+  --bg-color: #ffffff;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --border-radius: 8px;
+  --transition: all 0.3s ease;
+
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-color: #5ba3f5;
+    --primary-hover: #4a90e2;
+    --secondary-color: #2d3748;
+    --accent-color: #ff8c8c;
+    --text-color: #e2e8f0;
+    --bg-color: #1a202c;
+  }
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--bg-color) 0%,
+    var(--secondary-color) 100%
+  );
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Screen Management */
+.screen {
+  display: none;
+  padding: 40px 30px;
+  min-height: 500px;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+/* Login Screen */
+#login-screen {
+  text-align: center;
+}
+
+.login-header {
+  margin-bottom: 30px;
+}
+
+.login-header h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.login-header p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e1e5e9;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #999;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  text-align: center;
+  min-width: 120px;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(74, 144, 226, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--secondary-color);
+  color: var(--text-color);
+  border: 1px solid #e1e5e9;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* 3D-style Create Vault button */
+#create-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #6fb1ff 0%, #0d6efd 60%, #0b5ed7 100%);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 12px 24px rgba(13, 110, 253, 0.18),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 120ms ease;
+}
+
+#create-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.32),
+    rgba(255, 255, 255, 0.06)
+  );
+  pointer-events: none;
+  transform: translateY(-18%);
+  transition: transform 300ms ease;
+}
+
+#create-btn:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 18px 36px rgba(13, 110, 253, 0.22),
+    inset 0 -4px 10px rgba(255, 255, 255, 0.02);
+}
+
+#create-btn:hover::after {
+  transform: translateY(0);
+}
+
+#create-btn:active {
+  transform: translateY(-2px) scale(0.995);
+  box-shadow:
+    0 8px 16px rgba(13, 110, 253, 0.14),
+    inset 0 6px 10px rgba(0, 0, 0, 0.06);
+}
+
+#create-btn:focus {
+  outline: 3px solid rgba(13, 110, 253, 0.18);
+  outline-offset: 3px;
+}
+
+/* Status Messages */
+.status-message {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  font-weight: 500;
+}
+
+.status-message.error {
+  background: #fee;
+  color: #c33;
+  border: 1px solid #fcc;
+}
+
+.status-message.success {
+  background: #efe;
+  color: #363;
+  border: 1px solid #cfc;
+}
+
+.status-message.info {
+  background: #eef;
+  color: #336;
+  border: 1px solid #ccf;
+}
+
+/* Vault Screen */
+#vault-screen {
+  text-align: center;
+}
+
+.vault-header {
+  margin-bottom: 30px;
+}
+
+.vault-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.vault-header p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.vault-actions {
+  margin-top: 30px;
+}
+
+/* Loading States */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+#create-password {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .app-container {
+    margin: 10px;
+    max-width: none;
+  }
+
+  .screen {
+    padding: 30px 20px;
+  }
+
+  .login-header h1,
+  .vault-header h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus States */
+.btn:focus,
+input:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.mt-10 {
+  margin-top: 10px;
+}
+.mt-20 {
+  margin-top: 20px;
+}
+.mb-10 {
+  margin-bottom: 10px;
+}
+.mb-20 {
+  margin-bottom: 20px;
+}
+.hidden {
+  display: none;
+}
+
+/* Logo / Shield icon styling */
+.logo {
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+.shield-icon {
+  width: 72px;
+  height: 72px;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 12px rgba(13, 110, 253, 0.15));
+}
